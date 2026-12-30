@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>새해 연하장 만들기</title>
+<meta name="claude:search" content="받는 분마다 이름과 인사말을 바꿔 새해 연하장 이미지를 만드는 도구. 디자인은 새벽 산, 달빛 양, 매화 세 가지이고, 완성된 카드를 이미지로 저장해 메신저로 보낸다. 2027년 양의 해 연하장, 신년 인사 카드, New Year greeting card maker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="새해 연하장 만들기">
+<meta property="og:description" content="이름과 인사말을 바꿔 연하장 이미지를 만들어 보내세요.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&family=Gowun+Dodum&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1113);--ink:light-dark(#26171a,#fbeeee);--soft:light-dark(#6d5559,#cbb0b4);--line:light-dark(#c9b4b7,#6a4a50);--red:#8a4a47;--pick:light-dark(#8a4a47,#f0b9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gowun Dodum","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+header{background:#f0d3c8;color:#4c3234;padding:18px max(16px,4vw)}
+h1{font:400 32px/1.1 "Song Myung",serif;margin:0 0 12px}
+#people{display:flex;gap:8px;overflow-x:auto;padding:4px}
+#people button{flex:none;border-color:#a87a74;background:transparent;color:#4c3234}
+#people button[aria-pressed=true]{background:#8a4a47;color:#fff;border-color:#8a4a47;box-shadow:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;max-width:1080px;margin:auto;padding:24px max(16px,4vw) 48px}
+#card{display:block;width:100%;aspect-ratio:4/5;background:#e9c9c4;-webkit-touch-callout:default}
+label,legend{display:block;font-weight:700;margin:0 0 6px;padding:0}
+input,textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:16px}
+textarea{resize:vertical}
+button{font:inherit;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--pick);color:var(--pick);box-shadow:inset 0 0 0 1px var(--pick)}
+button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+:focus-visible{outline:3px solid #e58a2b;outline-offset:2px}
+fieldset{border:0;margin:0 0 16px;padding:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+p{margin:12px 0;color:var(--soft)}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:20px}summary{cursor:pointer;min-height:36px;font-weight:700}
+.easy .multi{display:none!important}
+.easy body{font-size:19px}.easy header{padding-block:14px}.easy h1{margin:0;font-size:28px}
+.easy .row button{min-height:52px}
+.easy #act{position:sticky;bottom:0;background:var(--bg);padding:10px 0;z-index:1}.easy #act .go{flex:1;font-size:21px;min-height:60px}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);padding-top:16px}}
+</style></head><body>
+<header><h1>새해 연하장 만들기</h1><div class="multi" id="people" aria-label="받는 분 목록"></div></header>
+<main>
+<section><img id="card" alt="완성된 연하장">
+<p id="hint">폰에서는 카드를 길게 눌러 사진에 저장한 뒤, 카톡에서 사진으로 보내세요.</p>
+<div class="row" id="act"><button class="go" id="share" hidden>카톡으로 보내기</button><button id="out" hidden>인터넷 앱으로 열기</button><button id="save" hidden>이 카드 저장</button><button id="all" hidden>모두 저장</button></div>
+<p id="note" role="status"></p></section>
+<section>
+<label for="to">받는 분</label><input id="to" placeholder="예: 김영수 사장님께" autocomplete="off">
+<fieldset><legend>디자인</legend><div class="row" id="designs"></div></fieldset>
+<fieldset><legend>문구 골라 넣기</legend><div class="row" id="presets"></div></fieldset>
+<label for="title">큰 글씨</label><input id="title" autocomplete="off">
+<label for="msg">인사말</label><textarea id="msg" rows="7"></textarea>
+<label for="from">보내는 사람</label><input id="from" placeholder="예: 홍길동 드림" autocomplete="off">
+<div class="row multi"><button id="add">받는 분 추가</button><button id="del">이 분 빼기</button><button id="undo" hidden>되돌리기</button></div>
+<details class="multi"><summary>여러 명 한꺼번에 넣기</summary>
+<p>엑셀에서 두 열(받는 분, 인사말)을 복사해 붙여 넣으세요. 인사말이 비어 있으면 지금 보이는 인사말이 들어갑니다.</p>
+<label for="bulk">명단</label><textarea id="bulk" rows="5"></textarea><button id="load">명단에 추가</button></details>
+<p><span class="multi">처음 보이는 이름은 예시입니다. </span>입력한 내용은 지금 쓰는 기기에만 저장됩니다.</p>
+</section></main>
+<script>{
+const $=i=>document.getElementById(i), W=1080,H=1350,KEY='newyear-card-2027';
+const HB='새해 복 많이 받으세요';
+const PRE=[
+['친구',HB,'한 해 동안 고마웠네.\n바쁘다는 핑계로 자주 못 봤는데\n새해에는 얼굴 보며 밥 한 끼 하세.\n무엇보다 건강하게 지내시게.'],
+['어르신·선배','새해 복 많이 받으십시오','지난 한 해 베풀어 주신 마음에\n깊이 감사드립니다.\n새해에도 늘 건강하시고\n댁내 평안과 웃음이 가득하시길 기원합니다.'],
+['거래처·동료',HB,'지난 한 해 함께해 주셔서 감사합니다.\n새해에는 뜻하시는 일 모두 이루시고\n가정에도 건강과 행복이 가득하시길 바랍니다.'],
+['친척',HB,'한 해 동안 애 많이 썼다.\n새해에는 온 가족 모두 건강하고\n집안에 웃을 일이 많기를 바란다.'],
+['연말 인사','한 해 동안 감사했습니다','올 한 해 보내 주신 따뜻한 마음 덕분에\n든든하게 지냈습니다.\n남은 연말 편안히 보내시고\n희망찬 새해 맞으시길 바랍니다.']];
+const DES=[['sun','새벽 산'],['red','달빛 양'],['plum','매화']];
+let S={from:'',i:0,list:[
+{to:'김영수 사장님께',d:'sun',title:PRE[2][1],msg:PRE[2][2]},
+{to:'박정호 선배님께',d:'red',title:PRE[1][1],msg:PRE[1][2]},
+{to:'친구 이상철에게',d:'plum',title:PRE[0][1],msg:PRE[0][2]}]};
+const easy=self===top&&location.protocol!=='file:';
+if(easy){document.documentElement.classList.add('easy');S={from:'',i:0,list:[{to:'',d:'sun',title:PRE[2][1],msg:'지난 한 해 감사했습니다.\n새해에는 늘 건강하시고\n뜻하시는 일 모두 이루시길 바랍니다.'}]};
+ $('to').onfocus=()=>$('to').select();
+ const act=$('act');document.querySelector('main').lastElementChild.append(act,$('note'))}
+let gone=null,dl=null,timer=0,ready=null;
+const valid=s=>s&&Array.isArray(s.list)&&s.list.length&&s.list[s.i];
+const cur=()=>S.list[S.i];
+
+/* 그림 */
+function grad(c,y,z,a,b){const g=c.createLinearGradient(0,y,0,z);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function glow(c,x,y,r,col){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+const disc=(c,x,y,r)=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+function hill(c,f,fill){c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=4)c.lineTo(x,f(x));c.lineTo(W,H);c.closePath();c.fillStyle=fill;c.fill()}
+const peaks=(base,amp,s)=>x=>base-amp*(.55*Math.sin(x/210+s)+.3*Math.sin(x/97+s*2.3)+.1*Math.sin(x/41+s*4)+.04*Math.sin(x/17+s*7));
+function sheep(c,x,y,s,wool,shade,skin){c.save();c.translate(x,y);c.scale(s,s);c.lineCap='round';
+ c.strokeStyle=skin;c.lineWidth=8;for(const a of[-52,-34,36,54]){c.beginPath();c.moveTo(a,30);c.lineTo(a,98);c.stroke()}
+ const g=c.createLinearGradient(-60,-80,40,70);g.addColorStop(0,wool);g.addColorStop(.55,wool);g.addColorStop(1,shade);c.fillStyle=g;
+ c.beginPath();for(let k=0;k<15;k++){const t=k/15*Math.PI*2;c.moveTo(0,0);c.arc(Math.cos(t)*78,Math.sin(t)*46-6,21,0,7)}c.ellipse(0,-6,80,48,0,0,7);c.fill();
+ c.save();c.translate(98,-44);c.rotate(-.12);c.fillStyle=skin;
+ c.beginPath();c.moveTo(-20,-20);c.bezierCurveTo(-4,-34,18,-26,24,-6);c.bezierCurveTo(30,12,40,20,34,30);c.bezierCurveTo(26,40,8,36,-4,24);c.bezierCurveTo(-18,12,-28,-6,-20,-20);c.fill();
+ c.beginPath();c.ellipse(-20,-6,20,7,-.5,0,7);c.fill();
+ c.fillStyle=wool;for(const[a,b,r]of[[-20,-24,14],[-4,-32,14],[10,-27,10]])disc(c,a,b,r);
+ c.restore();c.restore()}
+function blossom(c,x,y,r,turn,a,b){c.save();c.translate(x,y);c.rotate(turn);
+ for(let k=0;k<5;k++){c.save();c.rotate(k*Math.PI*.4);const g=c.createRadialGradient(0,0,0,0,-r*.5,r);g.addColorStop(0,b);g.addColorStop(.75,a);g.addColorStop(1,a);c.fillStyle=g;
+  c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-r*.75,-r*.35,-r*.55,-r*1.08,0,-r);c.bezierCurveTo(r*.55,-r*1.08,r*.75,-r*.35,0,0);c.fill();c.restore()}
+ c.strokeStyle='#b8747a';c.fillStyle='#d9a45f';c.lineWidth=Math.max(1.2,r*.03);
+ for(let k=0;k<11;k++){const t=k/11*6.283,q=r*(k%2?.42:.32);c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(t)*q,Math.sin(t)*q);c.stroke();disc(c,Math.cos(t)*q,Math.sin(t)*q,r*.045)}
+ c.restore()}
+function twig(c,p,a,b){const n=600;for(let k=0;k<=n;k++){const t=k/n,u=1-t,w=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];
+ disc(c,w[0]*p[0]+w[1]*p[2]+w[2]*p[4]+w[3]*p[6]+Math.sin(t*23)*a*.12,w[0]*p[1]+w[1]*p[3]+w[2]*p[5]+w[3]*p[7],a+(b-a)*t)}}
+function scene(c,d){
+ if(d==='red'){
+  c.fillStyle=grad(c,0,H,'#f0d3c8','#f7e6db');c.fillRect(0,0,W,H);
+  glow(c,540,1010,430,'#fff6ec');c.fillStyle='#fdf4ea';disc(c,540,1010,215);
+  hill(c,x=>1180-34*Math.sin(x/330+.2),grad(c,1130,H,'#dcafa3','#ebcabd'));
+  sheep(c,520,1064,1,'#fffdf9','#ecd6cb','#6b4a48');
+  sheep(c,716,1110,.52,'#fffdf9','#ecd6cb','#6b4a48');
+  hill(c,x=>1262-26*Math.sin(x/290+2.6),grad(c,1230,H,'#c9958b','#d9aea2'));
+  return{ink:'#4c3234',sub:'#8a4a47'}}
+ if(d==='plum'){
+  c.fillStyle=grad(c,0,H,'#e3eae6','#f5f1ea');c.fillRect(0,0,W,H);
+  c.fillStyle='#fbf8f0';disc(c,330,1040,190);
+  c.fillStyle='#6a5a56';
+  twig(c,[1100,1300,900,1240,760,1010,560,1040],17,6);twig(c,[560,1040,430,1060,330,960,215,985],6,2);
+  twig(c,[850,1160,840,1040,900,930,865,815],9,2.5);twig(c,[690,1052,640,960,650,900,585,850],6,2);
+  twig(c,[960,1238,800,1290,640,1210,470,1262],9,2);twig(c,[880,1000,940,930,985,925,1010,865],5,1.8);
+  const A='#fbe9e6',B='#e9a9a8',C='#f3c9c6',D='#d98d90';
+  for(const[x,y,r,t,k]of[[560,1035,56,.2,0],[690,1050,46,.9,1],[395,1012,44,.5,1],[868,905,52,.1,0],[592,868,36,.7,0],[800,1112,58,.4,0],[640,1236,46,1,1],[985,915,34,.3,1],[905,1010,36,.8,1]])blossom(c,x,y,r,t,k?C:A,k?D:B);
+  for(const[x,y,r]of[[215,985,13],[290,972,11],[865,812,13],[838,860,10],[470,1262,12],[540,1240,14],[1010,865,11],[640,935,11]]){c.fillStyle=D;disc(c,x,y,r);c.fillStyle=C;disc(c,x-r*.25,y-r*.3,r*.6)}
+  return{ink:'#2f4044',sub:'#9a5559'}}
+ c.fillStyle=grad(c,0,1050,'#f4f1ef','#f8ddcf');c.fillRect(0,0,W,H);
+ glow(c,735,880,330,'#fbe3d0');c.fillStyle=grad(c,770,990,'#eda68f','#f6cdb9');disc(c,735,880,108);
+ [[960,95,.6,'#c3c6d3'],[1040,85,2.4,'#a3abc0'],[1130,80,4.1,'#7f8ba6'],[1235,60,5.6,'#5d6b89']].forEach(([y,a,s,col],i)=>hill(c,peaks(y,a,s),grad(c,y-a,y+(i===3?260:170),col,i===3?'#8b97b0':'#efe0dc')));
+ c.strokeStyle='#5d6b89';c.lineWidth=3;c.lineCap='round';for(const[x,y,s]of[[330,800,1],[385,772,.75],[425,808,.6]]){c.beginPath();c.moveTo(x-22*s,y-8*s);c.quadraticCurveTo(x-8*s,y-12*s,x,y);c.quadraticCurveTo(x+8*s,y-12*s,x+22*s,y-8*s);c.stroke()}
+ return{ink:'#333c53',sub:'#a05a49'}}
+
+/* 글 */
+function wrap(c,t,w){const out=[];for(const para of t.split('\n')){let l='';
+ for(const word of para.split(' ')){const n=l?l+' '+word:word;if(c.measureText(n).width<=w){l=n;continue}
+  if(l)out.push(l);l='';for(const ch of word){if(c.measureText(l+ch).width>w){out.push(l);l=''}l+=ch}}
+ out.push(l)}return out}
+function line(c,t,x,y,size,font,w){do{c.font=font.replace('$',size);size-=2}while(size>20&&c.measureText(t).width>w);c.fillText(t,x,y)}
+const BODY='"Gowun Batang","AppleMyungjo",serif';
+async function render(p){
+ const all=[p.to,p.title,p.msg,S.from,'2027 정미년'].join('')||' ';
+ try{await Promise.all(['700 40px "Gowun Batang"','400 40px "Gowun Batang"','400 40px "Song Myung"'].map(f=>document.fonts.load(f,all)))}catch{}
+ const v=document.createElement('canvas');v.width=W;v.height=H;const c=v.getContext('2d'),k=scene(c,p.d),x=540,w=880;c.textAlign='center';
+ c.textBaseline='alphabetic';c.fillStyle=k.sub;line(c,p.to,x,165,40,'700 $px '+BODY,w);
+ c.fillStyle=k.ink;line(c,p.title,x,280,86,'400 $px "Song Myung",'+BODY,w);
+ let z=39,L;const room=S.from?330:390;do{c.font=`400 ${z}px ${BODY}`;L=wrap(c,p.msg,w);z-=2}while(z>20&&L.length*(z+2)*1.7>room);
+ const h=(z+2)*1.7;let y=380;for(const l of L){c.fillText(l,x,y);y+=h}
+ if(S.from){c.fillStyle=k.sub;line(c,S.from,x,y+30,36,'700 $px '+BODY,w)}
+ return v}
+let seq=0;
+async function draw(){const n=++seq,v=await render(cur());if(n===seq){$('card').src=v.toDataURL('image/png');$('card').alt=`${cur().to} 연하장. ${cur().title}. ${cur().msg}`;const p=cur(),i=S.i;v.toBlob(b=>{if(n===seq)ready=new File([b],name(p,i),{type:'image/png'})},'image/png')}}
+
+/* 화면 */
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}ready=null;clearTimeout(timer);timer=setTimeout(draw,120)}
+function chips(){$('people').replaceChildren(...S.list.map((p,i)=>{const b=document.createElement('button');b.textContent=p.to||'이름 없음';b.setAttribute('aria-pressed',i===S.i);b.onclick=()=>{S.i=i;show()};return b}))}
+function picks(){[...$('designs').children].forEach((b,i)=>b.setAttribute('aria-pressed',DES[i][0]===cur().d))}
+function show(){const p=cur();for(const f of['to','title','msg'])$(f).value=p[f];$('from').value=S.from;$('undo').hidden=!gone;$('del').disabled=S.list.length<2;chips();picks();keep()}
+for(const f of['to','title','msg'])$(f).oninput=()=>{cur()[f]=$(f).value;if(f==='to')chips();keep()};
+$('from').oninput=()=>{S.from=$('from').value;keep()};
+const btn=(box,text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;$(box).append(b)};
+DES.forEach(([id,n])=>btn('designs',n,()=>{cur().d=id;picks();keep()}));
+PRE.forEach(([n,t,m])=>btn('presets',n,()=>{cur().title=t;cur().msg=m;show()}));
+$('add').onclick=()=>{S.list.push({...cur(),to:''});S.i=S.list.length-1;show();$('to').focus()};
+$('del').onclick=()=>{gone=[S.i,cur()];S.list.splice(S.i,1);S.i=Math.max(0,S.i-1);show()};
+$('undo').onclick=()=>{S.list.splice(gone[0],0,gone[1]);S.i=gone[0];gone=null;show()};
+$('load').onclick=()=>{const base=cur(),rows=$('bulk').value.split(/\r?\n/).filter(r=>r.trim());if(!rows.length)return;
+ const at=S.list.length;for(const r of rows){const[a,...m]=r.split('\t');S.list.push({...base,to:a.trim(),msg:m.join(' ').trim()||base.msg})}
+ S.i=at;$('bulk').value='';$('note').textContent=rows.length+'명을 추가했습니다.';show()};
+
+/* 저장 */
+const local=self===top;
+const blob=p=>render(p).then(v=>new Promise(r=>v.toBlob(r,'image/png')));
+const name=(p,i)=>`연하장_${String(i+1).padStart(2,'0')}_${(p.to||'이름없음').replace(/[\\/:*?"<>|\s]+/g,'-')}.png`;
+async function put(p,i){const data=await blob(p),filename=name(p,i);if(dl)return dl.save({filename,data});
+ const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+$('save').onclick=async()=>{try{await put(cur(),S.i);$('note').textContent='저장을 요청했습니다.'}catch{$('note').textContent='저장되지 않았습니다. 카드를 길게 누르거나 오른쪽 클릭해 저장해 주세요.'}};
+$('all').onclick=async()=>{for(let i=0;i<S.list.length;i++){await put(S.list[i],i);await new Promise(r=>setTimeout(r,400))}$('note').textContent=S.list.length+'장을 다운로드 폴더로 내보냈습니다.'};
+if(local){
+ const touch=matchMedia('(pointer:coarse)').matches,kakao=/KAKAOTALK/i.test(navigator.userAgent);
+ let can=false;try{can=!!navigator.canShare?.({files:[new File(['a'],'a.png',{type:'image/png'})]})}catch{}
+ $('out').onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)};
+ $('share').hidden=!can||!touch;$('out').hidden=!kakao||location.protocol==='file:';$('save').hidden=false;$('all').hidden=touch||easy;if(easy&&can&&touch)$('save').hidden=true;
+ if(kakao&&!can){$('save').hidden=true;$('out').className='go';if(easy)$('out').click()}
+ if(kakao&&!can)$('hint').textContent='카톡 안에서 열려 있습니다. 아래 "인터넷 앱으로 열기"를 누르면 카드를 바로 보낼 수 있습니다.';
+ else if(can&&touch)$('hint').textContent='"카톡으로 보내기"를 누르고 카카오톡과 받는 분을 고르세요.';
+ $('share').onclick=async()=>{for(let k=0;k<25&&!ready;k++)await new Promise(z=>setTimeout(z,80));if(!ready){$('note').textContent='카드를 만드는 중입니다. 잠시 뒤 다시 눌러 주세요.';return}
+  try{await navigator.share({files:[ready]});$('note').textContent=''}catch(e){if(e.name!=='AbortError')$('note').textContent='공유 창이 열리지 않았습니다. 카드를 길게 눌러 저장한 뒤 사진으로 보내 주세요.'}}}
+else window.claude?.use?.('downloads').then(d=>{if(d){dl=d;$('save').hidden=false}}).catch(()=>{});
+
+try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))S=s}catch{}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const start=d=>{if(valid(d))S=d;show()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
