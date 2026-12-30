@@ -70,20 +70,22 @@ details{border-top:1px solid var(--line);padding-top:12px;margin-top:20px}summar
 const $=i=>document.getElementById(i), W=1080,H=1350,KEY='newyear-card-2027';
 const HB='새해 복 많이 받으세요';
 const PRE=[
-['친구','새해 복 많이 받으시게','어느덧 또 한 해가 저물었네.\n바쁘다는 핑계로 자주 보지는 못했어도\n늘 마음 한편에 자네가 있었네.\n\n힘들 때나 좋을 때나\n곁에 있어 주어 참 고맙네.\n\n새해에는 얼굴 보며 밥 한 끼 하고\n지난 이야기도 실컷 나누세.\n무엇보다 아프지 말고 건강하시게.'],
-['동료',HB,'한 해 동안 정말 수고 많으셨습니다.\n바쁘고 고된 날에도 함께해 주신 덕분에\n든든한 마음으로 지낼 수 있었습니다.\n\n말로 다 전하지 못했지만\n늘 고마운 마음입니다.\n\n새해에는 애쓰신 만큼 좋은 결실 맺으시고\n댁에도 웃음과 건강이\n가득하시기를 바랍니다.'],
-['선배·어르신','새해 복 많이 받으십시오','지난 한 해도 따뜻하게 살펴 주시고\n아껴 주셔서 깊이 감사드립니다.\n\n자주 찾아뵙지 못해 송구한 마음이지만\n베풀어 주신 은혜는\n늘 가슴에 새기고 있습니다.\n\n새해에도 부디 강건하시고\n날마다 평안하시기를\n진심으로 기원합니다.'],
-['거래처',HB,'지난 한 해 보내 주신 믿음과 성원에\n진심으로 감사드립니다.\n덕분에 뜻깊고 보람 있는\n한 해를 보낼 수 있었습니다.\n\n새해에도 변함없는 마음으로\n정성을 다하겠습니다.\n\n하시는 일마다 크게 번창하시고\n가정에도 건강과 행복이\n함께하시기를 기원합니다.'],
-['친척',HB,'한 해 동안 모두 애 많이 쓰셨습니다.\n멀리 있어 자주 보지는 못해도\n마음은 늘 가까이에 있습니다.\n\n가족이 있어 힘이 나고\n서로 아끼는 마음이 있어\n감사한 한 해였습니다.\n\n새해에는 온 집안이 두루 건강하고\n좋은 소식과 웃음소리가\n끊이지 않기를 바랍니다.'],
-['이웃·모임',HB,'지난 한 해 함께 웃고 이야기 나누며\n즐거운 시간을 보낼 수 있어\n참 감사했습니다.\n\n좋은 분들과 인연을 맺고\n정을 나눈다는 것이\n얼마나 큰 복인지 새삼 느낍니다.\n\n새해에도 건강한 모습으로 자주 뵙고\n기쁜 일 많은 한 해\n함께 만들어 가시지요.'],
-['오랜만에 연락',HB,'그동안 안녕하셨는지요.\n자주 연락드리지 못해\n늘 마음에 걸렸습니다.\n\n한 해를 보내며 고마운 분들을 떠올리다\n반가운 마음으로 안부를 전합니다.\n\n새해에는 하시는 일 두루 평안하시고\n몸도 마음도 건강하시기를 바랍니다.\n가까운 날에 꼭 한번 뵙고 싶습니다.']];
-const DES=[['sun','새벽 산'],['red','달빛 양'],['plum','매화']];
+["친구", "새해 복 많이 받으시게", "어느덧 또 한 해가 저물어 가네.\n바쁘다는 핑계로 자주 보지는 못했어도\n늘 마음 한편에는 자네가 있었네.\n\n돌아보면 기쁜 날도 있었고\n마음처럼 되지 않아 힘든 날도 있었지.\n그럴 때마다 자네를 떠올리면\n괜스레 마음이 든든해지곤 했네.\n\n말로는 쑥스러워 잘 하지 못했지만\n곁에 있어 주어 참 고맙네.\n나이가 들수록 오랜 벗만큼\n귀한 것이 없다는 생각이 드네.\n\n새해에는 미루지 말고 얼굴 한번 보세.\n따뜻한 밥 한 끼 나누면서\n지난 이야기도 실컷 하고 크게 웃어 보세.\n\n무엇보다 아프지 말고\n온 가족 모두 건강하고 평안하시게."],
+["동료", "새해 복 많이 받으세요", "한 해 동안 정말 수고 많으셨습니다.\n바쁘고 고된 날에도 함께해 주신 덕분에\n든든한 마음으로 지낼 수 있었습니다.\n\n혼자였다면 버거웠을 일들도\n곁에서 손 내밀어 주시고\n따뜻한 말 한마디 건네주셔서\n웃으며 넘길 수 있었습니다.\n\n그때그때 말로 다 전하지 못했지만\n늘 고마운 마음을 품고 있었습니다.\n좋은 분과 함께 일할 수 있었던 것이\n올해 제게는 가장 큰 복이었습니다.\n\n새해에는 애쓰신 만큼 좋은 결실 맺으시고\n바라시던 일들도 하나하나\n기쁘게 이루어지시기를 바랍니다.\n\n가끔은 쉬어 가며 건강도 꼭 챙기시고\n댁에도 웃음과 행복이 가득하시기를\n진심으로 기원합니다."],
+["선배·어르신", "새해 복 많이 받으십시오", "지난 한 해도 따뜻하게 살펴 주시고\n아껴 주셔서 깊이 감사드립니다.\n\n자주 찾아뵙고 인사드려야 하는데\n그러지 못해 늘 송구한 마음입니다.\n그런데도 변함없이 반겨 주시고\n마음 써 주셔서 얼마나 감사한지 모릅니다.\n\n건네주신 말씀 한마디 한마디가\n어려운 순간마다 큰 힘이 되었고\n살아가는 데 귀한 길잡이가 되었습니다.\n베풀어 주신 은혜는\n늘 가슴 깊이 새기고 있습니다.\n\n날이 많이 춥습니다.\n부디 따뜻하게 지내시고\n식사도 거르지 마시기 바랍니다.\n\n새해에도 늘 강건하시고\n날마다 평안하고 기쁜 일만 가득하시기를\n머리 숙여 진심으로 기원합니다."],
+["거래처", "새해 복 많이 받으세요", "지난 한 해 보내 주신 믿음과 성원에\n진심으로 감사드립니다.\n덕분에 뜻깊고 보람 있는\n한 해를 보낼 수 있었습니다.\n\n쉽지 않은 일도 있었지만\n그때마다 너그럽게 이해해 주시고\n한결같이 믿어 주신 덕분에\n힘을 내어 나아갈 수 있었습니다.\n\n일로 맺은 인연이지만\n함께한 시간이 쌓일수록\n사람의 정이 더 귀하게 느껴집니다.\n그 고마움을 잊지 않겠습니다.\n\n새해에도 처음과 같은 마음으로\n작은 일 하나까지 정성을 다하겠습니다.\n\n하시는 일마다 크게 번창하시고\n가정에도 건강과 웃음이 넘치는\n따뜻하고 복된 한 해 보내시기를\n진심으로 기원합니다."],
+["친척", "새해 복 많이 받으세요", "한 해 동안 모두 애 많이 쓰셨습니다.\n멀리 있어 자주 보지는 못해도\n마음은 늘 가까이에 있습니다.\n\n사는 일이 바쁘다 보니\n전화 한 통 드리는 것도 쉽지 않아\n미안한 마음이 들 때가 많았습니다.\n그래도 언제나 반갑게 맞아 주셔서\n참 고맙습니다.\n\n힘들 때 가장 먼저 떠오르고\n좋은 일이 있으면 함께 나누고 싶은\n가족이 있다는 것이 얼마나 큰 복인지\n해가 갈수록 더 깊이 느낍니다.\n\n새해에는 온 집안이 두루 건강하고\n아이들도 저마다의 자리에서\n씩씩하게 잘 지내기를 바랍니다.\n\n다 같이 둘러앉아 따뜻한 밥 먹으며\n웃음꽃 피울 날을 기다리겠습니다.\n늘 아끼고 사랑합니다."],
+["이웃·모임", "새해 복 많이 받으세요", "지난 한 해 함께 웃고 이야기 나누며\n즐거운 시간을 보낼 수 있어\n참 감사했습니다.\n\n만나면 반갑고 헤어지면 아쉬운\n그런 분들이 가까이에 계시다는 것이\n살아가는 데 큰 기쁨이 되었습니다.\n\n소소한 안부를 물어 주시고\n좋은 일에는 함께 기뻐해 주시고\n힘든 일에는 마음을 보태 주셔서\n한 해가 참 따뜻했습니다.\n\n좋은 분들과 인연을 맺고\n정을 나눈다는 것이\n얼마나 큰 복인지 새삼 느낍니다.\n\n새해에도 건강한 모습으로 자주 뵙고\n맛있는 것도 먹고 좋은 곳도 다니며\n즐거운 추억 많이 만들어 가시지요.\n\n댁내 두루 평안하시고\n날마다 웃을 일이 가득하시기를 바랍니다."],
+["오랜만에 연락", "새해 복 많이 받으세요", "그동안 안녕하셨는지요.\n자주 연락드리지 못해\n늘 마음에 걸렸습니다.\n\n한 해를 보내며 고마운 분들을\n한 분 한 분 떠올리다 보니\n문득 뵙고 싶은 마음이 들어\n이렇게 반가운 안부를 전합니다.\n\n사는 일이 바빠 소식은 뜸했지만\n함께했던 좋은 시간들은\n지금도 마음속에 따뜻하게 남아 있습니다.\n그때 베풀어 주신 정을\n잊지 않고 있습니다.\n\n어떻게 지내시는지\n건강은 괜찮으신지 많이 궁금합니다.\n편하실 때 소식 한번 들려주시면\n더없이 반갑겠습니다.\n\n새해에는 하시는 일 두루 잘되시고\n몸도 마음도 평안하시기를 바랍니다.\n가까운 날에 꼭 한번 뵙고 싶습니다."]];
+const OLD=[4089103336, 1173706713, 202955133, 3549964161, 391167324, 2756911042, 2330497794];
+const DES=[['sun','새벽 산'],['red','달빛 양'],['plum','매화'],['jar','달항아리'],['snow','눈 내린 마을']];
 let S={from:'',i:0,list:[
 {to:'김영수 사장님께',d:'sun',k:3,title:PRE[3][1],msg:PRE[3][2]},
 {to:'박정호 선배님께',d:'red',k:2,title:PRE[2][1],msg:PRE[2][2]},
 {to:'친구 이상철에게',d:'plum',k:0,title:PRE[0][1],msg:PRE[0][2]}]};
 const easy=self===top&&location.protocol!=='file:';
 if(easy){document.documentElement.classList.add('easy');S={from:'',i:0,list:[{to:'',d:'sun',title:HB,msg:''}]};$('to').onfocus=()=>$('to').select()}
+const hash=t=>{let v=0;for(let i=0;i<t.length;i++)v=(Math.imul(v,31)+t.charCodeAt(i))>>>0;return v};
 let gone=null,dl=null,timer=0,ready=null;
 const valid=s=>s&&Array.isArray(s.list)&&s.list.length&&s.list[s.i];
 const cur=()=>S.list[S.i];
@@ -131,6 +133,38 @@ function scene(c,d){
   for(const[x,y,r,t,k]of[[560,1035,56,.2,0],[690,1050,46,.9,1],[395,1012,44,.5,1],[868,905,52,.1,0],[592,868,36,.7,0],[800,1112,58,.4,0],[640,1236,46,1,1],[985,915,34,.3,1],[905,1010,36,.8,1]])blossom(c,x,y,r,t,k?C:A,k?D:B);
   for(const[x,y,r]of[[215,985,13],[290,972,11],[865,812,13],[838,860,10],[470,1262,12],[540,1240,14],[1010,865,11],[640,935,11]]){c.fillStyle=D;disc(c,x,y,r);c.fillStyle=C;disc(c,x-r*.25,y-r*.3,r*.6)}
   return{ink:'#2f4044',sub:'#9a5559'}}
+ if(d==='jar'){
+  c.fillStyle=grad(c,0,1200,'#e8e0d3','#f3ece0');c.fillRect(0,0,W,H);
+  c.fillStyle=grad(c,1205,H,'#c9b8a4','#d8cab8');c.fillRect(0,1205,W,H-1205);
+  c.fillStyle='#5b483a26';c.beginPath();c.ellipse(610,1258,215,24,0,0,7);c.fill();
+  c.fillStyle='#75614f';
+  twig(c,[545,985,520,900,430,880,330,800],9,2.5);twig(c,[470,890,400,900,340,930,255,925],5,2);
+  twig(c,[550,985,590,890,690,890,770,800],8,2.5);twig(c,[665,880,740,900,800,880,865,905],5,2);twig(c,[545,970,550,890,570,850,545,790],6,2);
+  const A='#fdf1cf',B='#efc766';
+  for(const[x,y,r,t]of[[430,868,38,.2],[340,808,32,.8],[325,926,30,.4],[545,800,34,.1],[640,886,38,.6],[765,806,34,.3],[760,892,30,.9],[495,925,28,.5]])blossom(c,x,y,r,t,A,B);
+  for(const[x,y,r]of[[255,925,10],[385,838,9],[865,905,10],[712,850,9],[575,860,9],[290,928,7]]){c.fillStyle='#e3b04c';disc(c,x,y,r);c.fillStyle='#f8dd96';disc(c,x-r*.25,y-r*.3,r*.6)}
+  const g=c.createRadialGradient(480,1050,20,545,1110,215);g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#f8f5ef');g.addColorStop(1,'#d9d1c5');c.fillStyle=g;
+  c.beginPath();c.moveTo(480,968);c.lineTo(610,968);c.lineTo(616,988);c.bezierCurveTo(770,1020,775,1185,618,1258);c.lineTo(472,1258);c.bezierCurveTo(315,1185,320,1020,474,988);c.closePath();c.fill();
+  c.fillStyle='#cfc5b7';c.beginPath();c.ellipse(545,968,65,9,0,0,7);c.fill();c.fillStyle='#75614f';c.beginPath();c.ellipse(545,969,52,5,0,0,7);c.fill();
+  return{ink:'#43382f',sub:'#94592f'}}
+ if(d==='snow'){
+  c.fillStyle=grad(c,0,1150,'#d9e2ef','#f3eef1');c.fillRect(0,0,W,H);
+  c.fillStyle='#fdfaf2';disc(c,800,875,72);
+  hill(c,peaks(1010,95,1.7),grad(c,900,1180,'#bccade','#e4e6ee'));hill(c,peaks(1100,70,3.6),grad(c,1020,1220,'#a3b5cf','#dde2ec'));
+  const pine=(x,y,k)=>{c.fillStyle='#6b6266';c.fillRect(x-5*k,y-12*k,10*k,26*k);for(let n=0;n<4;n++){const b=y-n*40*k,w=(66-n*13)*k,t=b-72*k;
+    c.fillStyle='#66809a';c.beginPath();c.moveTo(x,t);c.quadraticCurveTo(x+w*.4,b-20*k,x+w,b);c.quadraticCurveTo(x,b+14*k,x-w,b);c.quadraticCurveTo(x-w*.4,b-20*k,x,t);c.fill();
+    c.fillStyle='#fbfcfe';c.beginPath();c.moveTo(x,t);c.quadraticCurveTo(x+w*.36,b-26*k,x+w*.72,b-13*k);c.quadraticCurveTo(x+w*.2,b-22*k,x,b-12*k);c.quadraticCurveTo(x-w*.3,b-24*k,x-w*.72,b-13*k);c.quadraticCurveTo(x-w*.36,b-26*k,x,t);c.fill()}};
+  const house=(x,y,k)=>{c.save();c.translate(x,y);c.scale(k,k);
+   c.fillStyle='#efe5d8';c.fillRect(-120,-72,240,76);c.fillStyle='#8b6f5c';for(const a of[-124,-44,36,116])c.fillRect(a,-74,8,80);
+   c.fillStyle='#f6cd8c';for(const a of[-102,-22,58]){c.fillRect(a,-52,44,46);c.fillStyle='#b98f62';c.fillRect(a+20,-52,3,46);c.fillRect(a,-31,44,3);c.fillStyle='#f6cd8c'}
+   c.fillStyle='#5d6b83';c.beginPath();c.moveTo(-178,-78);c.quadraticCurveTo(-120,-92,-96,-142);c.lineTo(96,-142);c.quadraticCurveTo(120,-92,178,-78);c.quadraticCurveTo(0,-58,-178,-78);c.fill();
+   c.fillStyle='#ffffff';c.beginPath();c.moveTo(-174,-86);c.quadraticCurveTo(-120,-100,-100,-154);c.quadraticCurveTo(0,-146,100,-154);c.quadraticCurveTo(120,-100,174,-86);c.quadraticCurveTo(0,-70,-174,-86);c.fill();c.restore()};
+  pine(120,1195,1.05);pine(960,1185,1.15);
+  hill(c,x=>1190-22*Math.sin(x/260+.6),grad(c,1160,H,'#eef2f8','#dbe4f0'));
+  pine(215,1215,.75);pine(862,1212,.8);house(400,1222,.86);house(672,1240,1);
+  hill(c,x=>1268-22*Math.sin(x/310+3),grad(c,1240,H,'#ffffff','#e9eff7'));
+  for(let n=0;n<70;n++){const x=(n*397)%1080,y=790+(n*n*53+n*131)%540;c.fillStyle='#ffffff'+(n%3?'d0':'90');disc(c,x,y,2+n%4*1.2)}
+  return{ink:'#2f3d56',sub:'#80506a'}}
  c.fillStyle=grad(c,0,1050,'#f4f1ef','#f8ddcf');c.fillRect(0,0,W,H);
  glow(c,735,880,330,'#fbe3d0');c.fillStyle=grad(c,770,990,'#eda68f','#f6cdb9');disc(c,735,880,108);
  [[960,95,.6,'#c3c6d3'],[1040,85,2.4,'#a3abc0'],[1130,80,4.1,'#7f8ba6'],[1235,60,5.6,'#5d6b89']].forEach(([y,a,s,col],i)=>hill(c,peaks(y,a,s),grad(c,y-a,y+(i===3?260:170),col,i===3?'#8b97b0':'#efe0dc')));
@@ -142,14 +176,14 @@ function wrap(c,t,w){const out=[];for(const para of t.split('\n')){let l='';
  for(const word of para.split(' ')){const n=l?l+' '+word:word;if(c.measureText(n).width<=w){l=n;continue}
   if(l)out.push(l);l='';for(const ch of word){if(c.measureText(l+ch).width>w){out.push(l);l=''}l+=ch}}
  out.push(l)}return out}
-const SKY={sun:'#f4f1ef',red:'#f0d3c8',plum:'#e3eae6'};
+const SKY={sun:'#f4f1ef',red:'#f0d3c8',plum:'#e3eae6',jar:'#e8e0d3',snow:'#d9e2ef'};
 function line(c,t,x,y,size,font,w){do{c.font=font.replace('$',size);size-=2}while(size>20&&c.measureText(t).width>w);c.fillText(t,x,y)}
 const BODY='"Gowun Batang","AppleMyungjo",serif';
 async function render(p){
  const all=[p.to,p.title,p.msg,S.from,'2027 정미년'].join('')||' ';
  try{await Promise.all(['700 40px "Gowun Batang"','400 40px "Gowun Batang"','400 40px "Song Myung"'].map(f=>document.fonts.load(f,all)))}catch{}
  const v=document.createElement('canvas');v.width=W;const c=v.getContext('2d'),x=540,w=920;
- let z=46,L,h;do{z-=2;c.font=`400 ${z}px ${BODY}`;L=wrap(c,p.msg,w);h=z*1.62}while(z>26&&L.length*h>900);
+ let z=46,L,h;do{z-=2;c.font=`400 ${z}px ${BODY}`;L=wrap(c,p.msg,w);h=z*1.62}while(z>26&&L.length*h>1650);
  const tall=L.reduce((a,l)=>a+(l?h:h*.55),0)+(S.from?80:0),more=Math.max(0,Math.round(tall-370));
  v.height=H+more;c.fillStyle=SKY[p.d];c.fillRect(0,0,W,more+1);c.save();c.translate(0,more);const k=scene(c,p.d);c.restore();c.textAlign='center';
  c.textBaseline='alphabetic';c.fillStyle=k.sub;line(c,p.to,x,165,48,'700 $px '+BODY,w);
@@ -204,7 +238,7 @@ if(local){
   try{await navigator.share({files:[ready]});$('note').textContent=''}catch(e){if(e.name!=='AbortError')$('note').textContent='공유 창이 열리지 않았습니다. 카드를 길게 눌러 저장한 뒤 사진으로 보내 주세요.'}}}
 else window.claude?.use?.('downloads').then(d=>{if(d){dl=d;$('save').hidden=false}}).catch(()=>{});
 
-try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s)){S=s;const p=cur();if(easy&&p.k==null&&p.msg==='지난 한 해 감사했습니다.\n새해에는 늘 건강하시고\n뜻하시는 일 모두 이루시길 바랍니다.')p.msg=''}}catch{}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s)){S=s;for(const q of S.list){if(PRE[q.k]&&hash(q.msg)===OLD[q.k])q.msg=PRE[q.k][2];for(const n in q.mine||{})if(hash(q.mine[n])===OLD[n])delete q.mine[n]}const p=cur();if(easy&&p.k==null&&p.msg==='지난 한 해 감사했습니다.\n새해에는 늘 건강하시고\n뜻하시는 일 모두 이루시길 바랍니다.')p.msg=''}}catch{}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 const start=d=>{if(valid(d))S=d;show()};
 hot?.ready?hot.ready(start):start(hot?.data);
