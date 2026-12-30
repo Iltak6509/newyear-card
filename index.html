@@ -19,61 +19,71 @@ h1{font:400 32px/1.1 "Song Myung",serif;margin:0 0 12px}
 #people button{flex:none;border-color:#a87a74;background:transparent;color:#4c3234}
 #people button[aria-pressed=true]{background:#8a4a47;color:#fff;border-color:#8a4a47;box-shadow:none}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;max-width:1080px;margin:auto;padding:24px max(16px,4vw) 48px}
-#card{display:block;width:100%;aspect-ratio:4/5;background:#e9c9c4;-webkit-touch-callout:default}
+#card{display:block;width:100%;aspect-ratio:auto 4/5;background:#f0e4de;-webkit-touch-callout:default}
 label,legend{display:block;font-weight:700;margin:0 0 6px;padding:0}
-input,textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:16px}
-textarea{resize:vertical}
+input,textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{resize:none;line-height:1.65;display:block}
+.step{border:0;margin:0 0 30px;padding:0}.step>label,legend,h2{font-size:1.2em;font-weight:700;margin:0 0 10px;line-height:1.3}
+small{display:block;font-size:15px;color:var(--soft);margin-top:6px}#reset{margin-top:10px}
+#to{font-size:1.2em;padding:14px;border:2px solid var(--pick)}
+#presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#presets button{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;text-align:left;line-height:1.25}
+#presets button:last-child{grid-column:1/-1}
+#presets b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f0d3c8;color:#4c3234}
+#presets [aria-pressed=true],#designs [aria-pressed=true]{background:#8a4a47;color:#fff;border-color:#8a4a47;box-shadow:none}
+#designs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#designs button{padding:6px 6px 8px}#designs canvas{display:block;width:100%;border-radius:3px;margin-bottom:6px}
+#act{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}#note{width:100%;margin:0;font-weight:700;color:var(--pick)}
+#share span{display:block;font-size:15px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button{font:inherit;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
 button[aria-pressed=true]{border-color:var(--pick);color:var(--pick);box-shadow:inset 0 0 0 1px var(--pick)}
 button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 :focus-visible{outline:3px solid #e58a2b;outline-offset:2px}
-fieldset{border:0;margin:0 0 16px;padding:0}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 p{margin:12px 0;color:var(--soft)}
 details{border-top:1px solid var(--line);padding-top:12px;margin-top:20px}summary{cursor:pointer;min-height:36px;font-weight:700}
 .easy .multi{display:none!important}
 .easy body{font-size:19px}.easy header{padding-block:14px}.easy h1{margin:0;font-size:28px}
-.easy .row button{min-height:52px}
-.easy #act{position:sticky;bottom:0;background:var(--bg);padding:10px 0;z-index:1}.easy #act .go{flex:1;font-size:21px;min-height:60px}
-@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);padding-top:16px}}
+.easy #act{position:sticky;bottom:0;background:var(--bg);padding:10px 0;z-index:1}.easy #act button{flex:1 1 100%;min-height:60px;font-size:21px;line-height:1.25}
+.easy main{max-width:620px;grid-template-columns:minmax(0,1fr);padding-bottom:0;gap:0}
+@media(max-width:640px){main{row-gap:20px;grid-template-columns:minmax(0,1fr);padding-top:16px}}
 </style></head><body>
 <header><h1>새해 연하장 만들기</h1><div class="multi" id="people" aria-label="받는 분 목록"></div></header>
 <main>
-<section><img id="card" alt="완성된 연하장">
-<p id="hint">폰에서는 카드를 길게 눌러 사진에 저장한 뒤, 카톡에서 사진으로 보내세요.</p>
-<div class="row" id="act"><button class="go" id="share" hidden>카톡으로 보내기</button><button id="out" hidden>인터넷 앱으로 열기</button><button id="save" hidden>이 카드 저장</button><button id="all" hidden>모두 저장</button></div>
-<p id="note" role="status"></p></section>
-<section>
-<label for="to">받는 분</label><input id="to" placeholder="예: 김영수 사장님께" autocomplete="off">
-<fieldset><legend>디자인</legend><div class="row" id="designs"></div></fieldset>
-<fieldset><legend>문구 골라 넣기</legend><div class="row" id="presets"></div></fieldset>
-<label for="title">큰 글씨</label><input id="title" autocomplete="off">
-<label for="msg">인사말</label><textarea id="msg" rows="7"></textarea>
-<label for="from">보내는 사람</label><input id="from" placeholder="예: 홍길동 드림" autocomplete="off">
+<section id="form">
+<div class="step"><label for="to">누구에게</label><input id="to" placeholder="예: 김영수 사장님께" autocomplete="off"><small>적은 그대로 연하장 맨 위에 들어갑니다.</small></div>
+<div class="step"><label for="title">제목</label><input id="title" autocomplete="off"></div>
+<fieldset class="step"><legend>인사말 고르기</legend><div id="presets"></div></fieldset>
+<div class="step" id="msgbox"><label for="msg" id="msglabel">인사말</label><textarea id="msg" rows="4"></textarea><small>글을 눌러 마음대로 고칠 수 있습니다.</small><button id="reset" hidden>처음 문구로 되돌리기</button></div>
+<div class="step"><label for="from">보내는 사람</label><input id="from" placeholder="예: 홍길동 드림" autocomplete="off"></div>
+<fieldset class="step"><legend>그림 고르기</legend><div id="designs"></div></fieldset>
 <div class="row multi"><button id="add">받는 분 추가</button><button id="del">이 분 빼기</button><button id="undo" hidden>되돌리기</button></div>
 <details class="multi"><summary>여러 명 한꺼번에 넣기</summary>
 <p>엑셀에서 두 열(받는 분, 인사말)을 복사해 붙여 넣으세요. 인사말이 비어 있으면 지금 보이는 인사말이 들어갑니다.</p>
 <label for="bulk">명단</label><textarea id="bulk" rows="5"></textarea><button id="load">명단에 추가</button></details>
-<p><span class="multi">처음 보이는 이름은 예시입니다. </span>입력한 내용은 지금 쓰는 기기에만 저장됩니다.</p>
-</section></main>
+<p class="multi">처음 보이는 이름은 예시입니다.</p>
+</section>
+<section id="view"><h2>완성된 연하장</h2><img id="card" alt="완성된 연하장">
+<p id="hint">폰에서는 카드를 길게 눌러 사진에 저장한 뒤, 카톡에서 사진으로 보내세요.</p></section>
+<div id="act"><p id="note" role="status"></p><button class="go" id="share" hidden><b>카톡으로 보내기</b><span id="who"></span></button><button id="out" hidden>인터넷 앱으로 열기</button><button id="save" hidden>이 카드 저장</button><button id="all" hidden>모두 저장</button></div>
+</main>
 <script>{
 const $=i=>document.getElementById(i), W=1080,H=1350,KEY='newyear-card-2027';
 const HB='새해 복 많이 받으세요';
 const PRE=[
-['친구',HB,'한 해 동안 고마웠네.\n바쁘다는 핑계로 자주 못 봤는데\n새해에는 얼굴 보며 밥 한 끼 하세.\n무엇보다 건강하게 지내시게.'],
-['어르신·선배','새해 복 많이 받으십시오','지난 한 해 베풀어 주신 마음에\n깊이 감사드립니다.\n새해에도 늘 건강하시고\n댁내 평안과 웃음이 가득하시길 기원합니다.'],
-['거래처·동료',HB,'지난 한 해 함께해 주셔서 감사합니다.\n새해에는 뜻하시는 일 모두 이루시고\n가정에도 건강과 행복이 가득하시길 바랍니다.'],
-['친척',HB,'한 해 동안 애 많이 썼다.\n새해에는 온 가족 모두 건강하고\n집안에 웃을 일이 많기를 바란다.'],
-['연말 인사','한 해 동안 감사했습니다','올 한 해 보내 주신 따뜻한 마음 덕분에\n든든하게 지냈습니다.\n남은 연말 편안히 보내시고\n희망찬 새해 맞으시길 바랍니다.']];
+['친구','새해 복 많이 받으시게','어느덧 또 한 해가 저물었네.\n바쁘다는 핑계로 자주 보지는 못했어도\n늘 마음 한편에 자네가 있었네.\n\n힘들 때나 좋을 때나\n곁에 있어 주어 참 고맙네.\n\n새해에는 얼굴 보며 밥 한 끼 하고\n지난 이야기도 실컷 나누세.\n무엇보다 아프지 말고 건강하시게.'],
+['동료',HB,'한 해 동안 정말 수고 많으셨습니다.\n바쁘고 고된 날에도 함께해 주신 덕분에\n든든한 마음으로 지낼 수 있었습니다.\n\n말로 다 전하지 못했지만\n늘 고마운 마음입니다.\n\n새해에는 애쓰신 만큼 좋은 결실 맺으시고\n댁에도 웃음과 건강이\n가득하시기를 바랍니다.'],
+['선배·어르신','새해 복 많이 받으십시오','지난 한 해도 따뜻하게 살펴 주시고\n아껴 주셔서 깊이 감사드립니다.\n\n자주 찾아뵙지 못해 송구한 마음이지만\n베풀어 주신 은혜는\n늘 가슴에 새기고 있습니다.\n\n새해에도 부디 강건하시고\n날마다 평안하시기를\n진심으로 기원합니다.'],
+['거래처',HB,'지난 한 해 보내 주신 믿음과 성원에\n진심으로 감사드립니다.\n덕분에 뜻깊고 보람 있는\n한 해를 보낼 수 있었습니다.\n\n새해에도 변함없는 마음으로\n정성을 다하겠습니다.\n\n하시는 일마다 크게 번창하시고\n가정에도 건강과 행복이\n함께하시기를 기원합니다.'],
+['친척',HB,'한 해 동안 모두 애 많이 쓰셨습니다.\n멀리 있어 자주 보지는 못해도\n마음은 늘 가까이에 있습니다.\n\n가족이 있어 힘이 나고\n서로 아끼는 마음이 있어\n감사한 한 해였습니다.\n\n새해에는 온 집안이 두루 건강하고\n좋은 소식과 웃음소리가\n끊이지 않기를 바랍니다.'],
+['이웃·모임',HB,'지난 한 해 함께 웃고 이야기 나누며\n즐거운 시간을 보낼 수 있어\n참 감사했습니다.\n\n좋은 분들과 인연을 맺고\n정을 나눈다는 것이\n얼마나 큰 복인지 새삼 느낍니다.\n\n새해에도 건강한 모습으로 자주 뵙고\n기쁜 일 많은 한 해\n함께 만들어 가시지요.'],
+['오랜만에 연락',HB,'그동안 안녕하셨는지요.\n자주 연락드리지 못해\n늘 마음에 걸렸습니다.\n\n한 해를 보내며 고마운 분들을 떠올리다\n반가운 마음으로 안부를 전합니다.\n\n새해에는 하시는 일 두루 평안하시고\n몸도 마음도 건강하시기를 바랍니다.\n가까운 날에 꼭 한번 뵙고 싶습니다.']];
 const DES=[['sun','새벽 산'],['red','달빛 양'],['plum','매화']];
 let S={from:'',i:0,list:[
-{to:'김영수 사장님께',d:'sun',title:PRE[2][1],msg:PRE[2][2]},
-{to:'박정호 선배님께',d:'red',title:PRE[1][1],msg:PRE[1][2]},
-{to:'친구 이상철에게',d:'plum',title:PRE[0][1],msg:PRE[0][2]}]};
+{to:'김영수 사장님께',d:'sun',k:3,title:PRE[3][1],msg:PRE[3][2]},
+{to:'박정호 선배님께',d:'red',k:2,title:PRE[2][1],msg:PRE[2][2]},
+{to:'친구 이상철에게',d:'plum',k:0,title:PRE[0][1],msg:PRE[0][2]}]};
 const easy=self===top&&location.protocol!=='file:';
-if(easy){document.documentElement.classList.add('easy');S={from:'',i:0,list:[{to:'',d:'sun',title:PRE[2][1],msg:'지난 한 해 감사했습니다.\n새해에는 늘 건강하시고\n뜻하시는 일 모두 이루시길 바랍니다.'}]};
- $('to').onfocus=()=>$('to').select();
- const act=$('act');document.querySelector('main').lastElementChild.append(act,$('note'))}
+if(easy){document.documentElement.classList.add('easy');S={from:'',i:0,list:[{to:'',d:'sun',title:HB,msg:''}]};$('to').onfocus=()=>$('to').select()}
 let gone=null,dl=null,timer=0,ready=null;
 const valid=s=>s&&Array.isArray(s.list)&&s.list.length&&s.list[s.i];
 const cur=()=>S.list[S.i];
@@ -132,17 +142,20 @@ function wrap(c,t,w){const out=[];for(const para of t.split('\n')){let l='';
  for(const word of para.split(' ')){const n=l?l+' '+word:word;if(c.measureText(n).width<=w){l=n;continue}
   if(l)out.push(l);l='';for(const ch of word){if(c.measureText(l+ch).width>w){out.push(l);l=''}l+=ch}}
  out.push(l)}return out}
+const SKY={sun:'#f4f1ef',red:'#f0d3c8',plum:'#e3eae6'};
 function line(c,t,x,y,size,font,w){do{c.font=font.replace('$',size);size-=2}while(size>20&&c.measureText(t).width>w);c.fillText(t,x,y)}
 const BODY='"Gowun Batang","AppleMyungjo",serif';
 async function render(p){
  const all=[p.to,p.title,p.msg,S.from,'2027 정미년'].join('')||' ';
  try{await Promise.all(['700 40px "Gowun Batang"','400 40px "Gowun Batang"','400 40px "Song Myung"'].map(f=>document.fonts.load(f,all)))}catch{}
- const v=document.createElement('canvas');v.width=W;v.height=H;const c=v.getContext('2d'),k=scene(c,p.d),x=540,w=880;c.textAlign='center';
- c.textBaseline='alphabetic';c.fillStyle=k.sub;line(c,p.to,x,165,40,'700 $px '+BODY,w);
- c.fillStyle=k.ink;line(c,p.title,x,280,86,'400 $px "Song Myung",'+BODY,w);
- let z=39,L;const room=S.from?330:390;do{c.font=`400 ${z}px ${BODY}`;L=wrap(c,p.msg,w);z-=2}while(z>20&&L.length*(z+2)*1.7>room);
- const h=(z+2)*1.7;let y=380;for(const l of L){c.fillText(l,x,y);y+=h}
- if(S.from){c.fillStyle=k.sub;line(c,S.from,x,y+30,36,'700 $px '+BODY,w)}
+ const v=document.createElement('canvas');v.width=W;const c=v.getContext('2d'),x=540,w=920;
+ let z=46,L,h;do{z-=2;c.font=`400 ${z}px ${BODY}`;L=wrap(c,p.msg,w);h=z*1.62}while(z>26&&L.length*h>900);
+ const tall=L.reduce((a,l)=>a+(l?h:h*.55),0)+(S.from?80:0),more=Math.max(0,Math.round(tall-370));
+ v.height=H+more;c.fillStyle=SKY[p.d];c.fillRect(0,0,W,more+1);c.save();c.translate(0,more);const k=scene(c,p.d);c.restore();c.textAlign='center';
+ c.textBaseline='alphabetic';c.fillStyle=k.sub;line(c,p.to,x,165,48,'700 $px '+BODY,w);
+ c.fillStyle=k.ink;line(c,p.title,x,285,88,'400 $px "Song Myung",'+BODY,w);
+ c.font=`400 ${z}px ${BODY}`;let y=385;for(const l of L){if(l)c.fillText(l,x,y);y+=l?h:h*.55}
+ if(S.from){c.fillStyle=k.sub;line(c,S.from,x,y+30,44,'700 $px '+BODY,w)}
  return v}
 let seq=0;
 async function draw(){const n=++seq,v=await render(cur());if(n===seq){$('card').src=v.toDataURL('image/png');$('card').alt=`${cur().to} 연하장. ${cur().title}. ${cur().msg}`;const p=cur(),i=S.i;v.toBlob(b=>{if(n===seq)ready=new File([b],name(p,i),{type:'image/png'})},'image/png')}}
@@ -151,17 +164,23 @@ async function draw(){const n=++seq,v=await render(cur());if(n===seq){$('card').
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}ready=null;clearTimeout(timer);timer=setTimeout(draw,120)}
 function chips(){$('people').replaceChildren(...S.list.map((p,i)=>{const b=document.createElement('button');b.textContent=p.to||'이름 없음';b.setAttribute('aria-pressed',i===S.i);b.onclick=()=>{S.i=i;show()};return b}))}
 function picks(){[...$('designs').children].forEach((b,i)=>b.setAttribute('aria-pressed',DES[i][0]===cur().d))}
-function show(){const p=cur();for(const f of['to','title','msg'])$(f).value=p[f];$('from').value=S.from;$('undo').hidden=!gone;$('del').disabled=S.list.length<2;chips();picks();keep()}
-for(const f of['to','title','msg'])$(f).oninput=()=>{cur()[f]=$(f).value;if(f==='to')chips();keep()};
+const fit=()=>{const m=$('msg');m.style.height='auto';m.style.height=m.scrollHeight+4+'px'};
+function state(){const p=cur(),q=PRE[p.k];[...$('presets').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===p.k));
+ $('msgbox').hidden=!q&&!p.msg;$('msglabel').textContent=q?`인사말 ${p.k+1} · ${q[0]}`:'인사말';$('reset').hidden=!q||p.msg===q[2];$('who').textContent=p.to?`받는 분: ${p.to}`:'받는 분 이름이 비어 있습니다';fit()}
+function pick(i){const p=cur();p.mine={...p.mine};if(PRE[p.k])p.mine[p.k]=p.msg;
+ if(!p.title||PRE.some(q=>q[1]===p.title))p.title=PRE[i][1];p.k=i;p.msg=p.mine[i]||PRE[i][2];$('note').textContent='';show();if(easy)$('presets').parentElement.scrollIntoView({block:'start'})}
+function show(){const p=cur();for(const f of['to','title','msg'])$(f).value=p[f];$('from').value=S.from;$('undo').hidden=!gone;$('del').disabled=S.list.length<2;chips();picks();state();keep()}
+for(const f of['to','title','msg'])$(f).oninput=()=>{cur()[f]=$(f).value;if(f==='to')chips();state();keep()};
 $('from').oninput=()=>{S.from=$('from').value;keep()};
 const btn=(box,text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;$(box).append(b)};
-DES.forEach(([id,n])=>btn('designs',n,()=>{cur().d=id;picks();keep()}));
-PRE.forEach(([n,t,m])=>btn('presets',n,()=>{cur().title=t;cur().msg=m;show()}));
+DES.forEach(([id,n],i)=>{btn('designs',n,()=>{cur().d=id;picks();keep()});const v=document.createElement('canvas');v.width=270;v.height=200;const c=v.getContext('2d');c.scale(.25,.25);c.translate(0,-550);scene(c,id);$('designs').children[i].prepend(v)});
+PRE.forEach(([n],i)=>{btn('presets',n,()=>pick(i));const b=document.createElement('b');b.textContent=i+1;$('presets').children[i].prepend(b)});
+$('reset').onclick=()=>{cur().msg=PRE[cur().k][2];show()};
 $('add').onclick=()=>{S.list.push({...cur(),to:''});S.i=S.list.length-1;show();$('to').focus()};
 $('del').onclick=()=>{gone=[S.i,cur()];S.list.splice(S.i,1);S.i=Math.max(0,S.i-1);show()};
 $('undo').onclick=()=>{S.list.splice(gone[0],0,gone[1]);S.i=gone[0];gone=null;show()};
 $('load').onclick=()=>{const base=cur(),rows=$('bulk').value.split(/\r?\n/).filter(r=>r.trim());if(!rows.length)return;
- const at=S.list.length;for(const r of rows){const[a,...m]=r.split('\t');S.list.push({...base,to:a.trim(),msg:m.join(' ').trim()||base.msg})}
+ const at=S.list.length;for(const r of rows){const[a,...m]=r.split('\t');const t=m.join(' ').trim();S.list.push(t?{...base,to:a.trim(),msg:t,k:null,mine:{}}:{...base,to:a.trim()})}
  S.i=at;$('bulk').value='';$('note').textContent=rows.length+'명을 추가했습니다.';show()};
 
 /* 저장 */
@@ -179,12 +198,13 @@ if(local){
  $('share').hidden=!can||!touch;$('out').hidden=!kakao||location.protocol==='file:';$('save').hidden=false;$('all').hidden=touch||easy;if(easy&&can&&touch)$('save').hidden=true;
  if(kakao&&!can){$('save').hidden=true;$('out').className='go';if(easy)$('out').click()}
  if(kakao&&!can)$('hint').textContent='카톡 안에서 열려 있습니다. 아래 "인터넷 앱으로 열기"를 누르면 카드를 바로 보낼 수 있습니다.';
- else if(can&&touch)$('hint').textContent='"카톡으로 보내기"를 누르고 카카오톡과 받는 분을 고르세요.';
- $('share').onclick=async()=>{for(let k=0;k<25&&!ready;k++)await new Promise(z=>setTimeout(z,80));if(!ready){$('note').textContent='카드를 만드는 중입니다. 잠시 뒤 다시 눌러 주세요.';return}
+ else if(can&&touch)$('hint').textContent='아래 "카톡으로 보내기"를 누르고, 카카오톡에서 친구를 고르세요.';
+ $('share').onclick=async()=>{if(!cur().msg.trim()){$('note').textContent='인사말을 먼저 골라 주세요.';$('presets').scrollIntoView({block:'center'});return}
+  for(let k=0;k<25&&!ready;k++)await new Promise(z=>setTimeout(z,80));if(!ready){$('note').textContent='카드를 만드는 중입니다. 잠시 뒤 다시 눌러 주세요.';return}
   try{await navigator.share({files:[ready]});$('note').textContent=''}catch(e){if(e.name!=='AbortError')$('note').textContent='공유 창이 열리지 않았습니다. 카드를 길게 눌러 저장한 뒤 사진으로 보내 주세요.'}}}
 else window.claude?.use?.('downloads').then(d=>{if(d){dl=d;$('save').hidden=false}}).catch(()=>{});
 
-try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))S=s}catch{}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s)){S=s;const p=cur();if(easy&&p.k==null&&p.msg==='지난 한 해 감사했습니다.\n새해에는 늘 건강하시고\n뜻하시는 일 모두 이루시길 바랍니다.')p.msg=''}}catch{}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 const start=d=>{if(valid(d))S=d;show()};
 hot?.ready?hot.ready(start):start(hot?.data);
